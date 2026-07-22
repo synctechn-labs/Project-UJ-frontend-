@@ -1,0 +1,289 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =============================================
+   UNGAL JAULEE — Premium Design System
+   Color Palette: Midnight Navy + Luxury Gold
+   Fonts: Playfair Display + Inter
+   ============================================= */
+
+@layer base {
+  :root {
+    /* Primary: Midnight Navy */
+    --color-primary:       #0F172A;
+    --color-primary-hover: #1E293B;
+    --color-primary-light: #EEF2F8;
+
+    /* Secondary: Luxury Gold */
+    --color-gold:          #C5A880;
+    --color-gold-light:    #FAF6F0;
+    --color-gold-dark:     #A99260;
+
+    /* Accent: Terracotta */
+    --color-terra:         #A75D45;
+    --color-terra-light:   #FAF0ED;
+
+    /* Neutral / Background */
+    --color-bg:            #F8FAFC;
+    --color-card:          #FFFFFF;
+    --color-heading:       #1F2937;
+    --color-body:          #6B7280;
+    --color-border:        #E5E7EB;
+
+    /* Status */
+    --color-success:       #22C55E;
+    --color-error:         #EF4444;
+  }
+
+  body {
+    @apply font-sans antialiased;
+    background-color: var(--color-bg);
+    color: var(--color-heading);
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  h1, h2, h3, h4, h5 {
+    font-family: 'Playfair Display', Georgia, serif;
+  }
+}
+
+/* =============================================
+   CUSTOM SCROLLBAR
+   ============================================= */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(30, 58, 95, 0.2);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(30, 58, 95, 0.4);
+}
+
+/* =============================================
+   GLASSMORPHISM HELPERS
+   ============================================= */
+.glass-panel {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.glass-dark {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  background: rgba(15, 23, 42, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* =============================================
+   ANIMATIONS
+   ============================================= */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shimmer {
+  from { background-position: -200% 0; }
+  to   { background-position:  200% 0; }
+}
+
+@keyframes pulse-gold {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(200, 155, 60, 0.3); }
+  50%       { box-shadow: 0 0 0 8px rgba(200, 155, 60, 0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-shimmer {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+.animate-pulse-gold {
+  animation: pulse-gold 2s infinite;
+}
+
+/* =============================================
+   PREMIUM BUTTON STYLES
+   ============================================= */
+.btn-primary {
+  background-color: var(--color-primary);
+  color: #ffffff;
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  border-radius: 12px;
+  transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.btn-primary:hover {
+  background-color: var(--color-primary-hover);
+  box-shadow: 0 8px 24px rgba(30, 58, 95, 0.25);
+}
+
+.btn-primary:active {
+  transform: scale(0.98);
+}
+
+.btn-gold {
+  background-color: var(--color-gold);
+  color: #0F172A;
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  border-radius: 12px;
+  transition: all 0.2s ease;
+}
+
+.btn-gold:hover {
+  background-color: var(--color-gold-dark);
+  box-shadow: 0 4px 24px rgba(200, 155, 60, 0.3);
+}
+
+/* =============================================
+   CARD STYLES
+   ============================================= */
+.card-premium {
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.06);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card-premium:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(30, 58, 95, 0.12);
+}
+
+/* =============================================
+   BADGE STYLES
+   ============================================= */
+.badge-navy {
+  background: rgba(30, 58, 95, 0.1);
+  color: #0F172A;
+  border: 1px solid rgba(30, 58, 95, 0.2);
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.badge-gold {
+  background: rgba(200, 155, 60, 0.1);
+  color: #A99260;
+  border: 1px solid rgba(200, 155, 60, 0.25);
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.badge-terra {
+  background: rgba(198, 93, 58, 0.1);
+  color: #A75D45;
+  border: 1px solid rgba(198, 93, 58, 0.2);
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* =============================================
+   DYNAMIC TYPOGRAPHY & SCALING OVERRIDES
+   ============================================= */
+
+/* Scale up the default HTML font size based on screen size */
+html {
+  font-size: 15px; /* Base size */
+}
+
+@media (min-width: 640px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+@media (min-width: 1024px) {
+  html {
+    font-size: 17px;
+  }
+}
+
+@media (min-width: 1440px) {
+  html {
+    font-size: 18px;
+  }
+}
+
+/* Adjust tailwind small utilities to scale responsively and be highly readable */
+.text-\[8px\] { font-size: 0.75rem !important; }
+.text-\[9px\] { font-size: 0.8rem !important; }
+.text-\[10px\] { font-size: 0.85rem !important; }
+.text-\[11px\] { font-size: 0.9rem !important; }
+
+@media (min-width: 768px) {
+  .text-\[8px\] { font-size: 0.8rem !important; }
+  .text-\[9px\] { font-size: 0.85rem !important; }
+  .text-\[10px\] { font-size: 0.9rem !important; }
+  .text-\[11px\] { font-size: 0.95rem !important; }
+}
+
+@media (min-width: 1280px) {
+  .text-\[8px\] { font-size: 0.85rem !important; }
+  .text-\[9px\] { font-size: 0.9rem !important; }
+  .text-\[10px\] { font-size: 0.95rem !important; }
+  .text-\[11px\] { font-size: 1rem !important; }
+}
+
+/* Ensure badges are also highly readable and scale with text changes */
+.badge-navy, .badge-gold, .badge-terra {
+  font-size: 0.75rem !important;
+  padding: 4px 10px !important;
+}
+
+@media (min-width: 768px) {
+  .badge-navy, .badge-gold, .badge-terra {
+    font-size: 0.8rem !important;
+  }
+}
